@@ -1,0 +1,394 @@
+/* ===== WARNA DAN JARAK TEPI ===== */
+:root {
+  --hitam: #0d0d0d;
+  --abu: #efefef;
+  --tosca: #2ec4b6; /* tombol utama */
+
+  /* Biru azure untuk bagian jadwal */
+  --azure: #0070e0;       /* latar */
+  --azure-tua: #00407f;   /* kepala tabel */
+  --azure-muda: #7fbfff;  /* garis tabel */
+
+  /* Jarak isi dari tepi kiri dan kanan layar, diubah di bagian tablet dan ponsel */
+  --tepi: 8%;
+}
+
+/* ===== ATURAN DASAR ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--hitam);
+  background: var(--abu);
+}
+
+h1 {
+  max-width: 700px;
+  font-size: 60px;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+/* Penanda fokus saat memakai tombol Tab */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ===== HEADER: nama di kiri, menu di kanan ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--tepi);
+}
+
+header strong {
+  font-size: 20px;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  color: var(--hitam);
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ===== BAGIAN PEMBUKA ===== */
+/* Foto lab diberi lapisan hitam supaya tulisan putih terbaca */
+.pembuka {
+  padding: 160px var(--tepi) 110px;
+  color: white;
+  background-color: var(--hitam);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("foto-lab.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.pembuka p {
+  margin: 16px 0 28px;
+  font-size: 20px;
+}
+
+/* ===== RINGKASAN ===== */
+/* margin atas minus membuat bilah ini menumpang di atas foto */
+.ringkasan {
+  position: relative;
+  margin: -56px var(--tepi) 0;
+  padding: 28px;
+  background: white;
+}
+
+.ringkasan h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.hari {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.hari p {
+  padding-left: 16px;
+  border-left: 4px solid var(--hitam);
+}
+
+.hari strong {
+  display: block;
+  font-size: 18px;
+}
+
+/* ===== TOMBOL DAN KOLOM ISIAN ===== */
+.tombol,
+button {
+  display: inline-block;
+  height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 50px;
+  color: var(--hitam);
+  background: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tombol-warna {
+  background: var(--tosca);
+}
+
+.tombol:hover,
+button:hover {
+  opacity: 0.85;
+}
+
+.pembuka .tombol:focus-visible,
+.alat :focus-visible {
+  outline-color: white;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--hitam);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--hitam);
+  background: white;
+}
+
+input,
+select {
+  height: 50px;
+}
+
+/* ===== PENCARIAN DAN KARTU ===== */
+.layanan {
+  padding: 72px var(--tepi);
+}
+
+/* Bilah pencarian hitam */
+.alat {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  align-items: end;
+  gap: 20px;
+  margin: 24px 0;
+  padding: 24px;
+  color: white;
+  background: var(--hitam);
+}
+
+.daftar-kartu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.kartu {
+  background: white;
+}
+
+/* Kategori menempel di sudut kartu seperti tab map */
+.kartu span {
+  display: inline-block;
+  padding: 6px 16px;
+  color: white;
+  background: var(--hitam);
+}
+
+.kartu div {
+  padding: 20px 24px 28px;
+}
+
+.kartu h3 {
+  margin-bottom: 8px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+/* ===== JADWAL: judul di kiri, tabel di kanan ===== */
+.jadwal {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 40px;
+  padding: 64px var(--tepi);
+  color: white;
+  background: var(--azure);
+}
+
+/* Di layar sangat sempit, hanya tabel yang bergeser, bukan halaman */
+.bungkus-tabel {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--azure-muda);
+  text-align: left;
+}
+
+th {
+  background: var(--azure-tua);
+}
+
+/* Hari dan jam tidak terpotong menjadi dua baris */
+.satu-baris {
+  white-space: nowrap;
+}
+
+/* ===== FORMULIR: dua kolom ===== */
+.bantuan {
+  padding: 72px var(--tepi);
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 28px;
+}
+
+.error {
+  margin-bottom: 16px;
+  color: #a3123a;
+}
+
+#sukses {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 28px var(--tepi);
+  color: white;
+  background: var(--hitam);
+}
+
+/* ===== TABLET: kartu dua kolom ===== */
+@media (max-width: 1000px) {
+  :root {
+    --tepi: 32px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  .pembuka {
+    padding-top: 140px;
+    padding-bottom: 100px;
+  }
+
+  .daftar-kartu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Kartu ketiga melebar supaya tidak ada ruang kosong di sampingnya */
+  .kartu:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .jadwal {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  form {
+    gap: 24px;
+  }
+}
+
+/* ===== PONSEL: semua menjadi satu kolom ===== */
+@media (max-width: 600px) {
+  :root {
+    --tepi: 16px;
+  }
+
+  header {
+    display: block;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  nav {
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  .pembuka {
+    padding-top: 100px;
+    padding-bottom: 88px;
+  }
+
+  .ringkasan {
+    padding: 20px;
+  }
+
+  .layanan,
+  .jadwal,
+  .bantuan {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  footer {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .hari,
+  .alat,
+  .daftar-kartu,
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .hari {
+    gap: 16px;
+  }
+
+  .alat {
+    padding: 20px;
+  }
+
+  form {
+    gap: 0;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 14px 8px;
+  }
+}

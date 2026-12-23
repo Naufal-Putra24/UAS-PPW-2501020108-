@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan Laboratorium Komputer</title>
+  <!-- Font Montserrat dari Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER DAN NAVIGASI -->
+  <header>
+    <strong>Lab Komputer</strong>
+    <nav>
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#jadwal">Jadwal</a>
+      <a href="#bantuan">Bantuan</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- BAGIAN PEMBUKA -->
+    <section class="pembuka">
+      <h1>Layanan Laboratorium Komputer</h1>
+      <p>Temukan jadwal praktikum dan bantuan laboratorium.</p>
+      <a class="tombol tombol-warna" href="#layanan">Cari layanan</a>
+    </section>
+
+    <!-- RINGKASAN -->
+    <section class="ringkasan" id="ringkasan">
+      <h2>Layanan dalam seminggu</h2>
+      <div class="hari">
+        <p><strong>Senin</strong> Konsultasi HTML dan CSS</p>
+        <p><strong>Selasa–Kamis</strong> Peminjaman ruang</p>
+        <p><strong>Jumat</strong> Bantuan perangkat lunak</p>
+      </div>
+    </section>
+
+    <!-- PENCARIAN, FILTER, DAN TIGA KARTU -->
+    <section class="layanan" id="layanan">
+      <h2>Cari layanan</h2>
+
+      <div class="alat">
+        <div>
+          <label for="cari">Kata kunci</label>
+          <input type="text" id="cari" placeholder="Contoh: praktikum">
+        </div>
+        <div>
+          <label for="kategori">Kategori</label>
+          <select id="kategori">
+            <option>Semua</option>
+            <option>Akademik</option>
+            <option>Fasilitas</option>
+            <option>Dukungan</option>
+          </select>
+        </div>
+        <button type="button" id="reset">Reset</button>
+      </div>
+
+      <!-- data-kategori dipakai JavaScript untuk filter -->
+      <div class="daftar-kartu">
+        <article class="kartu" data-kategori="Akademik">
+          <span>Akademik</span>
+          <div>
+            <h3>Jadwal praktikum</h3>
+            <p>Lihat informasi sesi praktikum yang tersedia.</p>
+          </div>
+        </article>
+        <article class="kartu" data-kategori="Fasilitas">
+          <span>Fasilitas</span>
+          <div>
+            <h3>Peminjaman ruang</h3>
+            <p>Pelajari layanan permintaan penggunaan laboratorium.</p>
+          </div>
+        </article>
+        <article class="kartu" data-kategori="Dukungan">
+          <span>Dukungan</span>
+          <div>
+            <h3>Bantuan perangkat lunak</h3>
+            <p>Cari bantuan penggunaan perangkat lunak praktikum.</p>
+          </div>
+        </article>
+      </div>
+
+      <p id="kosong" role="status"></p>
+    </section>
+
+    <!-- TABEL JADWAL -->
+    <section class="jadwal" id="jadwal">
+      <h2>Jadwal layanan</h2>
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Layanan</th>
+              <th scope="col">Hari</th>
+              <th scope="col">Waktu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Konsultasi HTML dan CSS</td>
+              <td class="satu-baris">Senin</td>
+              <td class="satu-baris">13.00–15.00</td>
+            </tr>
+            <tr>
+              <td>Peminjaman ruang</td>
+              <td class="satu-baris">Selasa–Kamis</td>
+              <td class="satu-baris">09.00–15.00</td>
+            </tr>
+            <tr>
+              <td>Bantuan perangkat lunak</td>
+              <td class="satu-baris">Jumat</td>
+              <td class="satu-baris">09.00–12.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FORMULIR -->
+    <section class="bantuan" id="bantuan">
+      <h2>Kirim permintaan bantuan</h2>
+
+      <!-- novalidate: validasi dikerjakan oleh script.js -->
+      <form id="formulir" novalidate>
+        <!-- Kolom kiri -->
+        <div>
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" aria-describedby="error-nama">
+          <p class="error" id="error-nama"></p>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" aria-describedby="error-email">
+          <p class="error" id="error-email"></p>
+
+          <label for="topik">Topik</label>
+          <select id="topik" aria-describedby="error-topik">
+            <option value="">Pilih topik</option>
+            <option>Konsultasi</option>
+            <option>Peminjaman ruang</option>
+            <option>Bantuan perangkat lunak</option>
+          </select>
+          <p class="error" id="error-topik"></p>
+        </div>
+
+        <!-- Kolom kanan -->
+        <div>
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" rows="6" aria-describedby="error-pesan"></textarea>
+          <p class="error" id="error-pesan"></p>
+
+          <button type="submit" class="tombol-warna">Kirim permintaan</button>
+          <p id="sukses" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Layanan Laboratorium Komputer</p>
+  </footer>
+
+</body>
+
+</html>
